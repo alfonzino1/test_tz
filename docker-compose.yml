@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: em_backend
+    networks:
+      - backend-network
+    # Порты не пробрасываем наружу, так как доступ только через nginx!
+
+  nginx:
+    image: nginx:alpine
+    container_name: em_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - backend-network
+    depends_on:
+      - backend
+
+networks:
+  backend-network:
+    driver: bridge
